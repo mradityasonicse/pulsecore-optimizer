@@ -89,6 +89,11 @@ function registerIpcHandlers(): void {
   });
   ipcMain.handle('pulse:audit-history', () => loadAuditHistory());
   ipcMain.handle('pulse:audit-clear', () => clearAuditHistory());
+  ipcMain.handle('pulse:always-on-top', (_e, pinned: boolean) => {
+    if (!mainWindow) return false;
+    mainWindow.setAlwaysOnTop(Boolean(pinned), 'floating');
+    return mainWindow.isAlwaysOnTop();
+  });
   ipcMain.handle('pulse:window', (_e, action: 'minimize' | 'maximize' | 'close') => {
     if (!mainWindow) return;
     if (action === 'minimize') mainWindow.minimize();

@@ -1,6 +1,7 @@
 import React from 'react';
 import { Gauge, Sparkles, Globe, HardDriveUpload, Lock } from 'lucide-react';
 import type { TweakState } from '../../shared/types';
+import { SpotlightCard } from './SpotlightCard';
 
 interface TweaksPanelProps {
   state: TweakState | null;
@@ -28,8 +29,7 @@ export const TweaksPanel: React.FC<TweaksPanelProps> = ({
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-      {/* Power Plan */}
-      <section className="rounded-xl border border-white/[0.08] bg-[#0F1318] p-5">
+      <SpotlightCard className="p-5">
         <div className="flex items-center gap-2 text-sm font-semibold text-white">
           <Gauge className="h-4 w-4 text-emerald-400" />
           Windows Power Plan
@@ -42,7 +42,7 @@ export const TweaksPanel: React.FC<TweaksPanelProps> = ({
             <button
               key={plan.guid}
               onClick={() => void onSetPowerPlan(plan.guid)}
-              className={`flex w-full items-center justify-between rounded-lg border px-3.5 py-2.5 text-left text-xs transition ${
+              className={`flex w-full items-center justify-between rounded-xl border px-3.5 py-2.5 text-left text-xs transition ${
                 plan.isActive
                   ? 'border-emerald-500/45 bg-emerald-500/10 text-emerald-200'
                   : 'border-white/[0.08] bg-white/[0.02] text-slate-300 hover:bg-white/[0.05]'
@@ -55,10 +55,9 @@ export const TweaksPanel: React.FC<TweaksPanelProps> = ({
             </button>
           ))}
         </div>
-      </section>
+      </SpotlightCard>
 
-      {/* Visual Effects */}
-      <section className="rounded-xl border border-white/[0.08] bg-[#0F1318] p-5">
+      <SpotlightCard spotlightColor="rgba(34, 211, 238, 0.12)" className="p-5">
         <div className="flex items-center gap-2 text-sm font-semibold text-white">
           <Sparkles className="h-4 w-4 text-cyan-400" />
           UI Animation & Visual Effects
@@ -69,7 +68,7 @@ export const TweaksPanel: React.FC<TweaksPanelProps> = ({
         <div className="mt-4 grid grid-cols-2 gap-3">
           <button
             onClick={() => void onSetVisualFx('performance')}
-            className={`rounded-lg border p-3.5 text-left transition ${
+            className={`rounded-xl border p-3.5 text-left transition ${
               state?.visualFxMode === 'performance'
                 ? 'border-emerald-500/45 bg-emerald-500/10'
                 : 'border-white/[0.08] bg-white/[0.02] hover:bg-white/[0.05]'
@@ -80,7 +79,7 @@ export const TweaksPanel: React.FC<TweaksPanelProps> = ({
           </button>
           <button
             onClick={() => void onSetVisualFx('quality')}
-            className={`rounded-lg border p-3.5 text-left transition ${
+            className={`rounded-xl border p-3.5 text-left transition ${
               state?.visualFxMode === 'quality'
                 ? 'border-emerald-500/45 bg-emerald-500/10'
                 : 'border-white/[0.08] bg-white/[0.02] hover:bg-white/[0.05]'
@@ -92,10 +91,10 @@ export const TweaksPanel: React.FC<TweaksPanelProps> = ({
         </div>
 
         <div className="mt-5 border-t border-white/[0.07] pt-4">
-          <div className="flex items-center justify-between">
+          <div className="flex items-center justify-between gap-3">
             <div>
               <div className="flex items-center gap-2 text-sm font-semibold text-white">
-                <HardDriveUpload className="h-4 w-4 text-violet-400" />
+                <HardDriveUpload className="h-4 w-4 text-sky-400" />
                 SSD TRIM Optimization
               </div>
               <p className="mt-0.5 text-xs text-slate-400">
@@ -105,17 +104,16 @@ export const TweaksPanel: React.FC<TweaksPanelProps> = ({
             <button
               onClick={() => void onSsdTrim()}
               disabled={!isAdmin}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-violet-500/35 bg-violet-500/10 px-3.5 py-2 text-xs font-medium text-violet-200 transition hover:bg-violet-500/20 disabled:opacity-45"
+              className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-sky-500/35 bg-sky-500/10 px-3.5 py-2 text-xs font-medium text-sky-200 transition hover:bg-sky-500/20 disabled:opacity-45"
             >
               {!isAdmin && <Lock className="h-3.5 w-3.5" />}
               Run TRIM
             </button>
           </div>
         </div>
-      </section>
+      </SpotlightCard>
 
-      {/* Fast DNS */}
-      <section className="lg:col-span-2 rounded-xl border border-white/[0.08] bg-[#0F1318] p-5">
+      <SpotlightCard className="lg:col-span-2 p-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <div className="flex items-center gap-2 text-sm font-semibold text-white">
@@ -127,7 +125,7 @@ export const TweaksPanel: React.FC<TweaksPanelProps> = ({
             </p>
           </div>
           {!isAdmin && (
-            <span className="inline-flex items-center gap-1 rounded border border-amber-500/30 bg-amber-500/10 px-2.5 py-1 text-[11px] text-amber-300">
+            <span className="inline-flex items-center gap-1 rounded-md border border-amber-500/30 bg-amber-500/10 px-2.5 py-1 text-[11px] text-amber-300">
               <Lock className="h-3 w-3" /> Requires Admin to apply
             </span>
           )}
@@ -141,7 +139,7 @@ export const TweaksPanel: React.FC<TweaksPanelProps> = ({
                 key={opt.id}
                 disabled={!isAdmin}
                 onClick={() => void onSetDns(opt.id)}
-                className={`rounded-lg border p-3 text-left transition disabled:opacity-50 ${
+                className={`rounded-xl border p-3.5 text-left transition disabled:opacity-50 ${
                   active
                     ? 'border-emerald-500/45 bg-emerald-500/10'
                     : 'border-white/[0.08] bg-white/[0.02] hover:bg-white/[0.05]'
@@ -153,7 +151,7 @@ export const TweaksPanel: React.FC<TweaksPanelProps> = ({
             );
           })}
         </div>
-      </section>
+      </SpotlightCard>
     </div>
   );
 };

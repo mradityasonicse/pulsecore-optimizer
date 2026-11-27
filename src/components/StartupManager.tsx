@@ -1,6 +1,7 @@
 import React from 'react';
 import { RefreshCw, Power, Lock } from 'lucide-react';
 import type { StartupEntry } from '../../shared/types';
+import { SpotlightCard } from './SpotlightCard';
 
 interface StartupManagerProps {
   items: StartupEntry[];
@@ -19,29 +20,31 @@ export const StartupManager: React.FC<StartupManagerProps> = ({
 }) => {
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-white/[0.08] bg-[#0F1318] p-5">
-        <div>
-          <h2 className="text-base font-semibold text-white">Startup & Auto-Launch Control</h2>
-          <p className="mt-0.5 text-xs text-slate-400">
-            Disabling a startup entry backs up its registry value so you can restore it in 1 click anytime.
-          </p>
+      <SpotlightCard className="p-5">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 className="font-display text-base font-semibold text-white">Startup & Auto-Launch Control</h2>
+            <p className="mt-0.5 text-xs text-slate-400">
+              Disabling a startup entry backs up its registry value so you can restore it in 1 click anytime.
+            </p>
+          </div>
+          <button
+            onClick={onRefresh}
+            disabled={loading}
+            className="inline-flex items-center gap-1.5 rounded-lg border border-white/[0.08] bg-white/[0.04] px-3 py-1.5 text-xs text-slate-200 transition hover:bg-white/[0.08]"
+          >
+            <RefreshCw className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`} />
+            Refresh
+          </button>
         </div>
-        <button
-          onClick={onRefresh}
-          disabled={loading}
-          className="inline-flex items-center gap-1.5 rounded-lg border border-white/[0.08] bg-white/[0.04] px-3 py-1.5 text-xs text-slate-200 transition hover:bg-white/[0.08]"
-        >
-          <RefreshCw className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`} />
-          Refresh
-        </button>
-      </div>
+      </SpotlightCard>
 
-      <div className="overflow-hidden rounded-xl border border-white/[0.08] bg-[#0F1318]">
-        <div className="max-h-[520px] overflow-y-auto divide-y divide-white/[0.06]">
+      <SpotlightCard className="overflow-hidden">
+        <div className="max-h-[540px] overflow-y-auto divide-y divide-white/[0.06]">
           {items.map((item) => {
             const needsAdmin = item.hive === 'HKLM' && !isAdmin;
             return (
-              <div key={item.id} className="flex items-center justify-between gap-4 px-5 py-3.5 hover:bg-white/[0.02]">
+              <div key={item.id} className="flex items-center justify-between gap-4 px-5 py-3.5 transition-colors hover:bg-white/[0.025]">
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="font-mono text-sm font-medium text-slate-100">{item.name}</span>
@@ -86,12 +89,12 @@ export const StartupManager: React.FC<StartupManagerProps> = ({
           })}
 
           {items.length === 0 && (
-            <div className="px-5 py-10 text-center text-xs text-slate-500">
+            <div className="px-5 py-12 text-center text-xs text-slate-500">
               {loading ? 'Reading Windows Startup Registry...' : 'No startup items found.'}
             </div>
           )}
         </div>
-      </div>
+      </SpotlightCard>
     </div>
   );
 };

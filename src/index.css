@@ -2,12 +2,12 @@
 
 @layer base {
   :root {
-    --bg-canvas: #090b0e;
-    --bg-surface: #0f1318;
-    --bg-elevated: #151b22;
-    --border-hairline: rgba(255, 255, 255, 0.08);
-    --border-active: rgba(16, 185, 129, 0.45);
-    --accent-primary: #10b981;
+    --bg-canvas: #07090c;
+    --bg-surface: #0d1117;
+    --bg-elevated: #141a22;
+    --border-hairline: rgba(255, 255, 255, 0.075);
+    --border-top-sheen: rgba(255, 255, 255, 0.16);
+    --accent-emerald: #10b981;
     --accent-cyan: #22d3ee;
     --accent-amber: #f59e0b;
     --accent-danger: #ef4444;
@@ -19,9 +19,15 @@
 
   body {
     margin: 0;
-    font-family: 'Segoe UI Variable', 'Inter', system-ui, -apple-system, sans-serif;
+    font-family: 'Segoe UI Variable Display', 'Segoe UI Variable', 'Inter', system-ui, -apple-system, sans-serif;
     background-color: var(--bg-canvas);
     color: #f1f5f9;
+    letter-spacing: -0.01em;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: 'Segoe UI Variable Display', 'Bahnschrift', 'Inter', system-ui, sans-serif;
+    letter-spacing: -0.025em;
   }
 
   code, pre, .font-mono {
@@ -38,7 +44,27 @@
   -webkit-app-region: no-drag;
 }
 
-/* Custom slim scrollbar */
+/* Precision top-edge directional surface sheen */
+.surface-card {
+  background: linear-gradient(180deg, rgba(20, 26, 34, 0.88) 0%, rgba(12, 16, 22, 0.94) 100%);
+  border: 1px solid var(--border-hairline);
+  border-top-color: var(--border-top-sheen);
+  box-shadow: 0 18px 40px -24px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+/* Subtle procedural grain overlay */
+.film-grain {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 0);
+  background-size: 3px 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;

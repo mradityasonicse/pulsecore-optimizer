@@ -20,6 +20,7 @@ const api: PulseCoreApi = {
   relaunchAsAdmin: () => ipcRenderer.invoke('pulse:relaunch-admin'),
   getAuditHistory: () => ipcRenderer.invoke('pulse:audit-history'),
   clearAuditHistory: () => ipcRenderer.invoke('pulse:audit-clear'),
+  setAlwaysOnTop: (pinned: boolean) => ipcRenderer.invoke('pulse:always-on-top', pinned),
   windowControl: (action: 'minimize' | 'maximize' | 'close') => ipcRenderer.invoke('pulse:window', action)
 };
 

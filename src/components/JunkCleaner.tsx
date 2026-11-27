@@ -1,6 +1,8 @@
 import React, { useMemo, useState } from 'react';
-import { Trash2, SearchCode, ShieldCheck, Lock } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { Trash2, SearchCode, ShieldCheck, Lock, Check } from 'lucide-react';
 import type { JunkScanItem } from '../../shared/types';
+import { SpotlightCard } from './SpotlightCard';
 
 interface JunkCleanerProps {
   items: JunkScanItem[];
@@ -44,47 +46,51 @@ export const JunkCleaner: React.FC<JunkCleanerProps> = ({
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-white/[0.08] bg-[#0F1318] p-5">
-        <div>
-          <h2 className="text-base font-semibold text-white">Deep Disk & Cache Cleaner</h2>
-          <p className="mt-0.5 text-xs text-slate-400">
-            Targets temporary build/installer junk and browser asset caches. Never touches Documents, Skills, Passwords, or Bookmarks.
-          </p>
-        </div>
+      <SpotlightCard className="p-5">
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h2 className="font-display text-base font-semibold text-white">Deep Disk & Cache Cleaner</h2>
+            <p className="mt-0.5 text-xs text-slate-400">
+              Targets temporary build/installer junk and browser asset caches. Never touches Documents, Skills, Passwords, or Bookmarks.
+            </p>
+          </div>
 
-        <div className="flex items-center gap-2.5">
-          <button
-            onClick={onScan}
-            disabled={scanning || cleaning}
-            className="inline-flex items-center gap-2 rounded-lg border border-white/[0.1] bg-white/[0.04] px-3.5 py-2 text-xs font-medium text-slate-200 transition hover:bg-white/[0.08] disabled:opacity-50"
-          >
-            <SearchCode className={`h-4 w-4 text-cyan-400 ${scanning ? 'animate-pulse' : ''}`} />
-            {scanning ? 'Scanning Disk...' : 'Scan Junk'}
-          </button>
+          <div className="flex items-center gap-2.5">
+            <motion.button
+              whileTap={{ scale: 0.96 }}
+              onClick={onScan}
+              disabled={scanning || cleaning}
+              className="inline-flex items-center gap-2 rounded-lg border border-white/[0.1] bg-white/[0.04] px-3.5 py-2 text-xs font-medium text-slate-200 transition hover:bg-white/[0.08] disabled:opacity-50"
+            >
+              <SearchCode className={`h-4 w-4 text-cyan-400 ${scanning ? 'animate-pulse' : ''}`} />
+              {scanning ? 'Scanning Disk...' : 'Scan Junk'}
+            </motion.button>
 
-          <button
-            onClick={() => void onClean(Array.from(selected))}
-            disabled={cleaning || scanning || selected.size === 0 || items.length === 0}
-            className="inline-flex items-center gap-2 rounded-lg bg-emerald-500 px-4 py-2 text-xs font-semibold text-slate-950 transition hover:bg-emerald-400 disabled:opacity-50"
-          >
-            <Trash2 className="h-4 w-4" />
-            {cleaning ? 'Cleaning...' : `Clean Selected (${selectedMB.toFixed(1)} MB)`}
-          </button>
+            <motion.button
+              whileTap={{ scale: 0.96 }}
+              onClick={() => void onClean(Array.from(selected))}
+              disabled={cleaning || scanning || selected.size === 0 || items.length === 0}
+              className="inline-flex items-center gap-2 rounded-lg bg-gradient-to-b from-emerald-400 to-emerald-500 px-4 py-2 text-xs font-semibold text-slate-950 shadow-[0_0_20px_rgba(16,185,129,0.28)] transition hover:brightness-105 disabled:opacity-50"
+            >
+              <Trash2 className="h-4 w-4" />
+              {cleaning ? 'Cleaning...' : `Clean Selected (${selectedMB.toFixed(1)} MB)`}
+            </motion.button>
+          </div>
         </div>
-      </div>
+      </SpotlightCard>
 
       {items.length === 0 ? (
-        <div className="rounded-xl border border-dashed border-white/[0.1] bg-[#0F1318]/60 p-12 text-center">
-          <SearchCode className="mx-auto h-8 w-8 text-slate-500" />
+        <SpotlightCard className="p-12 text-center">
+          <SearchCode className="mx-auto h-9 w-9 text-cyan-400/70" />
           <div className="mt-3 text-sm font-medium text-slate-200">
             {scanning ? 'Scanning safe Windows cache folders...' : 'Click "Scan Junk" to inspect reclaimable disk space'}
           </div>
           <p className="mt-1 text-xs text-slate-500">
             Zero blind deletion — you preview exact MB and file counts first.
           </p>
-        </div>
+        </SpotlightCard>
       ) : (
-        <div className="space-y-2.5">
+        <div className="space-y-3">
           <div className="flex items-center justify-between px-1 font-mono text-xs text-slate-400">
             <span>Total Reclaimable Found: {totalScannableMB.toFixed(1)} MB</span>
             <span className="inline-flex items-center gap-1 text-emerald-400">
@@ -97,14 +103,15 @@ export const JunkCleaner: React.FC<JunkCleanerProps> = ({
               const isChecked = selected.has(item.id);
               const adminLocked = item.requiresAdmin && !isAdmin;
               return (
-                <button
+                <motion.button
                   key={item.id}
                   type="button"
+                  whileTap={{ scale: 0.985 }}
                   onClick={() => toggle(item.id)}
-                  className={`flex items-start justify-between gap-3 rounded-xl border p-4 text-left transition ${
+                  className={`surface-card flex items-start justify-between gap-3 rounded-2xl p-4 text-left transition ${
                     isChecked
-                      ? 'border-emerald-500/40 bg-emerald-500/[0.07]'
-                      : 'border-white/[0.08] bg-[#0F1318] hover:bg-white/[0.03]'
+                      ? 'border-emerald-500/45 bg-emerald-500/[0.08]'
+                      : 'hover:bg-white/[0.03]'
                   }`}
                 >
                   <div className="space-y-1">
@@ -125,11 +132,17 @@ export const JunkCleaner: React.FC<JunkCleanerProps> = ({
                     <div className="font-mono text-sm font-semibold text-emerald-300">
                       {item.sizeMB.toFixed(1)} MB
                     </div>
-                    <div className="mt-2 inline-flex h-4 w-4 items-center justify-center rounded border border-white/20">
-                      {isChecked && <span className="h-2.5 w-2.5 rounded-sm bg-emerald-400" />}
+                    <div
+                      className={`mt-2 inline-flex h-4 w-4 items-center justify-center rounded border transition ${
+                        isChecked
+                          ? 'border-emerald-400 bg-emerald-400 text-slate-950'
+                          : 'border-white/20 text-transparent'
+                      }`}
+                    >
+                      <Check className="h-3 w-3 stroke-[3]" />
                     </div>
                   </div>
-                </button>
+                </motion.button>
               );
             })}
           </div>

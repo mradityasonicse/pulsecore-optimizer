@@ -135,5 +135,6 @@ export interface PulseCoreApi {
   relaunchAsAdmin: () => Promise<boolean>;
   getAuditHistory: () => Promise<AuditLogEntry[]>;
   clearAuditHistory: () => Promise<void>;
+  setAlwaysOnTop: (pinned: boolean) => Promise<boolean>;
   windowControl: (action: 'minimize' | 'maximize' | 'close') => Promise<void>;
 }
